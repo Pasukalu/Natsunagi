@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Basin
+  m_Shader: {fileID: 4800000, guid: 4a06966b480eff04e8b5e723ea5f75cd, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Grain:
+        m_Texture: {fileID: 2800000, guid: c3eb6e51e560cd349a1f3575d6c7b3a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RainMap:
+        m_Texture: {fileID: 2800000, guid: c9b2f2458210a754eb9f5f85645e3562, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Bowl: 1
+    - _Feast: -1
+    - _Sunset: 0
+    - _Twilight: 0
+    m_Colors:
+    - _Impact: {r: -15.510692, g: -13.032865, b: 0.426, a: 0}
+  m_BuildTextureStacks: []

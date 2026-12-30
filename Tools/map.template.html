@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夏凪散步帖 · 从站台出发</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6e9;color:#183e41;font:16px/1.65 "Microsoft YaHei","Yu Gothic UI",sans-serif}
+header,main,footer{width:min(1120px,94%);margin:auto}
+header,footer,.line,.next{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:14px 0 11px;border-bottom:1px solid #c3c8b9}
+.brand{font:600 21px "Yu Mincho","SimSun",serif;letter-spacing:2px}
+b,small{color:#b73725}small{font:600 12px Georgia;letter-spacing:.16em}
+a{color:inherit;text-underline-offset:5px}header a{font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:5%;padding:22px 0 16px}
+.map{position:relative;background:#9ad2d3;box-shadow:0 2px 4px #21444420}
+svg{display:block;width:100%;max-height:calc(100vh - 103px);overflow:visible}
+svg text{text-anchor:middle;font-size:21px;fill:#fff;font-weight:700;pointer-events:none}
+svg .area{fill:#244d4e;stroke:#fbf4d9;stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-size:20px}
+.pin,button{cursor:pointer;touch-action:manipulation}
+.head{stroke:#fffbed;stroke-width:3}
+.pin[aria-pressed=true] .head,.pin:focus .head,.pin:hover .head{stroke:#ffe288;stroke-width:7;fill:#b73725}
+.pin:focus{outline:0}.pin:focus .head{stroke:#fff}
+h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.28;font-weight:600}
+h1{font-size:clamp(25px,3.3vw,42px);margin:0 0 .24em;letter-spacing:.12em}
+p{margin:.5em 0 1em}aside>p,footer{font-size:13px;color:#58706b}
+h2{margin:0;font-size:24px}
+button{background:none;color:inherit;font:inherit;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #cd532b;outline-offset:2px}
+#places{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0 20px}
+#places button{text-align:left;font-size:14px;border:1px solid #d7d8c6;padding:6px;background:#fffdf4}
+#places button:nth-child(-n+4) i{color:#bd3b22}
+#places i{display:inline-block;width:1.55em;text-align:center;font:bold 15px Georgia;color:#237476;margin-right:.2em}
+#places button[aria-pressed=true],#places button:hover{background:#215754;color:white;border-color:#215754}
+#places button[aria-pressed=true] i,#places button:hover i{color:#fff2bc}
+@media(min-width:1000px){
+#places{grid-template-columns:repeat(12,1fr)}
+#places button{grid-column:span 4}
+#places button:nth-child(-n+4){grid-column:span 3}
+#places button:nth-last-child(-n+2){grid-column:span 6}
+}
+#photo{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+#listen:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0 16px}
+#piece{color:#205c5d;font-size:14px}
+#track{width:100%;min-width:205px;flex:1 1 235px;height:38px}
+#detail{padding:14px 0 0}#distance{font-size:13px;color:#a43423}
+.next{border-top:1px solid #c3c8b9;padding:10px 0;font-size:14px}
+#desc{min-height:3.3em}
+footer{border-top:1px solid #c3c8b9;padding:12px 0 20px}
+@media(min-width:761px){.map{position:sticky;top:12px;width:min(100%,max(380px,calc(67.74vh - 70px)));justify-self:center}.map svg{max-height:none}}
+@media(min-width:761px) and (max-height:580px){.map{position:static}aside{position:sticky;top:8px}}
+@media(max-width:960px){#places button{font-size:13px;padding:4px}#places i{width:1.1em}}
+@media(max-width:760px){
+header{padding:10px 0}.brand{font-size:17px}
+main{display:flex;flex-direction:column;gap:12px;padding:12px 0}
+.map{align-self:center;width:min(100%,445px)}svg{max-height:none}aside{display:contents}
+.intro{order:-1}h1{font-size:24px}p{margin:.25em 0 .5em}.intro p{display:none}
+#places{width:100%;margin:0;order:3}#places button{padding:7px 2px;font-size:13px}
+#detail{display:flex;flex-direction:column;padding:0}h2{font-size:22px}
+#full{order:2}#desc{font-size:15px}.next{padding:7px 0}
+footer{flex-wrap:wrap}small{font-size:10px}}
+@media(max-width:360px){#places{grid-template-columns:repeat(2,1fr)}#places button:nth-child(n){grid-column:auto}}
+</style></head><body>
+<header><div class="brand"><b>〒</b>　夏凪郵便局</div><a href="index.html">返回相册 ↗</a></header>
+<main><div class="map"><!--island--></div>
+<aside><div class="intro"><div class="line"><h1>夏凪散步帖</h1><small>ISLAND WALK　/　07</small></div>
+<p>从站台出发。数字是印章，字母是沿途停留点。点 2 听风铃，H、I 听涉水，K 听配乐。</p></div>
+<div id="places"></div>
+<article id="detail" aria-live="polite">
+<a id="full" target="_blank" rel="noopener"><img id="photo" alt=""></a>
+<div class="line" style="margin-top:10px"><h2 id="title"></h2><span id="distance"></span></div>
+<p id="desc"></p>
+<div id="listen" hidden><span id="piece"></span><audio id="track" controls preload="none"></audio></div>
+<div class="next"><button id="prev">← 上一处</button><small id="count"></small><button id="next">下一处 →</button></div>
+</article></aside></main>
+<footer><span>红线从出生点出发，终点在可操作位置附近。距离按平面折线估算，图中未绘制全部建筑。</span><a href="index.html">回到雨后夏凪 ↑</a></footer>
+<script>
+const stops=/*places*/[], $=s=>document.getElementById(s);
+const pins=[...document.querySelectorAll('.pin')];
+const sounds={'2':['GlassTap','檐下风铃'],H:['Wade','涉水 · 六声采样'],I:['Wade','涉水 · 六声采样'],K:['SummerLetters','夏日来信 · 配乐']};
+let current=0;
+const buttons=stops.map((p,i)=>{
+ const b=document.createElement('button'), key=document.createElement('i');
+ key.textContent=p.key;b.append(key,p.title);$('places').appendChild(b);
+ b.onclick=()=>show(i,true);pins[i].onclick=()=>show(i,true);
+ pins[i].onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i,true)}};
+ return b;
+});
+function show(n,write=false){
+ current=(n+stops.length)%stops.length;
+ const p=stops[current];
+ for(const id of ['under','route'])$(id).setAttribute('points',p.route);
+ pins.forEach((pin,k)=>[pin,buttons[k]].forEach(b=>b.setAttribute('aria-pressed',String(k===current))));
+ $('title').textContent=p.key+'　'+p.title;
+ $('photo').alt=p.title+' · 查看大图';$('photo').src='Preview/'+p.photo.split('/').pop();$('full').href=p.photo;
+ $('desc').textContent=p.desc;$('count').textContent=String(current+1).padStart(2,'0')+' / '+stops.length;
+ const track=$('track'),take=sounds[p.key];
+ track.pause();$('listen').hidden=!take;
+ if(take){
+   $('piece').textContent=take[1];
+   track.setAttribute('aria-label','试听'+take[1]);
+   track.src='Audio/'+take[0]+'.mp3';
+ }else{track.removeAttribute('src');track.load()}
+ $('distance').textContent='从站台约 '+p.length+' 米';
+ if(write)history.replaceState(null,'','#'+p.key);
+ if(write&&(innerWidth<=760||innerHeight<=580)){
+   const r=$('detail').getBoundingClientRect();
+   if(r.top<0||r.top>innerHeight-175)$('title').scrollIntoView({block:'center'});
+ }
+}
+function load(){show(Math.max(0,stops.findIndex(p=>p.key===location.hash.slice(1))))}
+$('next').onclick=()=>show(current+1,true);$('prev').onclick=()=>show(current-1,true);
+window.addEventListener('hashchange',load);load();
+</script></body></html>

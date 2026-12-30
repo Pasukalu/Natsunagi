@@ -1,0 +1,16 @@
+/Work/
+/Builds/
+/Gallery/
+*.vrcw
+*.log
+*.env
+__pycache__/
+/Natsunagi/Library/
+/Natsunagi/Temp/
+/Natsunagi/UserSettings/
+/Natsunagi/Logs/
+/Natsunagi/obj/
+/Natsunagi/Packages/com.vrchat.*/
+/Natsunagi/Assets/Nagi/Art/NagiCinema.ttf
+*.csproj
+*.sln
